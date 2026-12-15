@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ChorDAN</title>
-<meta name="build" content="2026121502">
+<meta name="build" content="2026121504">
 <meta name="description" content="Guitar, bass and ukulele tuner with a metronome, chord library and ear training.">
 <meta property="og:title" content="ChorDAN">
 <meta property="og:description" content="In tune, a-chord-ing to Dan. Tuner, metronome, chords and ear training.">
@@ -112,7 +112,7 @@ select{width:100%;font:600 16px "RHT",system-ui,sans-serif;color:inherit;min-hei
 #strings .done span svg{display:block}
 #strings button:focus-visible{outline:none}
 #strings button:focus-visible span{outline:3px solid var(--ivory);outline-offset:3px}
-#layout{position:absolute;left:0;bottom:0;width:56px;min-height:44px;padding:0 2px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.1;font-weight:700;color:var(--gold)}
+#layout{position:absolute;right:0;bottom:0;width:56px;min-height:44px;padding:0 2px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.1;font-weight:700;color:var(--gold)}
 #layout span{display:block}#layout svg{width:20px;height:12px;margin-top:3px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes buzz{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
 #notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;height:108px;padding-bottom:12px}
@@ -165,6 +165,8 @@ nav [aria-current=page] svg{background:rgba(236,194,87,.17)}
 #cname{margin:0;font-size:clamp(34px,11.5vw,60px);font-weight:900;line-height:1;letter-spacing:-.04em;white-space:nowrap}
 #also{margin:5px 0 0;min-height:24px;font-size:16px;color:var(--soft)}
 #tones{margin:10px 0 12px;font-size:21px;font-weight:800;line-height:1.25;color:var(--gold)}
+#cset{display:block;margin:0 0 8px;max-width:180px;background-color:var(--deep)}
+#cmode button{padding:0 clamp(10px,3.6vw,18px)}
 #shape{display:flex;align-items:center;gap:6px}
 #shape button{flex:none;width:44px;height:44px;border-radius:50%;background:var(--deep);display:grid;place-items:center;padding:0}
 #shape svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
@@ -217,7 +219,7 @@ nav [aria-current=page] svg{background:rgba(236,194,87,.17)}
 
 @media(max-width:385px){h1{font-size:17px;gap:5px}h1 svg{width:19px;height:23px}header{gap:6px}.mode button{padding:0 8px;font-size:15px}#opts button{font-size:16px}#opts .right::after,#opts .wrong::after{top:4px;right:7px;font-size:15px}}
 @media(max-width:340px){h1:has(+#modes:not([hidden])) svg{display:none}#layout{width:46px;font-size:13px}#ref button{width:34px}#ref input{width:42px}select{padding:0 28px 0 12px;background-position:right 11px center}#shape{gap:0}#shape span{font-size:13px}#say{font-size:28px}#list button{grid-template-columns:minmax(0,1fr) auto}#list svg{display:none}#list span{grid-column:1}#list em{grid-area:1/2/3/3}nav button{font-size:13px}}
-@media(max-height:620px){header{min-height:56px;padding-top:6px}#stock{height:126px}#notes{height:80px}svg.dial{min-height:80px}#say{font-size:26px;min-height:30px}#bpm{height:76px;font-size:78px}#go,#mgo,#tap,#strum,#pick1,#nextq,#again,#menu,#reset{min-height:52px}
+@media(max-height:620px){header{min-height:56px;padding-top:6px}#also:empty{display:none}#also{margin-top:2px;min-height:0;font-size:15px;line-height:1.25}#tones{margin:4px 0 7px;font-size:19px}#cname{font-size:clamp(30px,10vw,44px)}#cset{margin-bottom:5px;min-height:44px}#stock{height:126px}#notes{height:80px}svg.dial{min-height:80px}#say{font-size:26px;min-height:30px}#bpm{height:76px;font-size:78px}#go,#mgo,#tap,#strum,#pick1,#nextq,#again,#menu,#reset{min-height:52px}
  #games{--gap:8px}#games h2{font-size:28px}#games #ask{font-size:21px}#menuTop p{margin:4px 0 10px}#list{gap:6px;padding-top:12px}#list button{min-height:56px;padding-block:4px}#list svg{width:40px;height:40px;padding:9px}#opts button{min-height:48px}#hear{width:84px;height:84px;box-shadow:0 0 0 8px rgba(236,194,87,.16)}#roots{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -229,6 +231,10 @@ nav [aria-current=page] svg{background:rgba(236,194,87,.17)}
     <button id="auto" aria-pressed="true">Auto</button>
     <button id="manual" aria-pressed="false">Manual</button>
     <button id="chromatic" aria-pressed="false">Chromatic</button>
+  </div>
+  <div class="mode" id="cmode" role="group" aria-label="Chord shapes" hidden>
+    <button id="full" aria-pressed="true">Full</button>
+    <button id="triads" aria-pressed="false">Triads</button>
   </div>
 </header></div>
 
@@ -301,6 +307,7 @@ nav [aria-current=page] svg{background:rgba(236,194,87,.17)}
     <h2 id="cname" aria-live="polite"></h2>
     <p id="also"></p>
     <p id="tones"></p>
+    <select id="cset" aria-label="Strings to play it on" hidden></select>
     <div id="shape" role="group" aria-label="Other shapes">
       <button id="prev" aria-label="Previous shape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span id="which"></span>
@@ -443,7 +450,7 @@ function buildStrings(){
   drawHead();
 }
 const headName=(kind,n)=>kind==='inline'?`${n} in line`:`${Math.ceil(n/2)}\u00d7${Math.floor(n/2)}`;
-// split is drawn upright and inline lies on its side, nut at the left: the way each one's logo reads.
+// split is drawn upright. inline lies on its side as a right-handed player holds it: nut at the right, pegs on top.
 function drawHead(){
   const W=$('stock').clientWidth,H=$('stock').clientHeight,n=STRINGS.length,kind=heads[instrumentOf(tuning)];
   const other=kind==='split'?'inline':'split';
@@ -469,12 +476,13 @@ function drawHead(){
     const nx=Math.max(38,W*.13),x0=nx+26,pitch=Math.min(62,(W-x0-1)/(n-.25)),end=Math.min(W-2,x0+pitch*(n-.5)+6),low=H<140,d=low?21:30,h=low?15:19;
     peg=Math.min(44,pitch-5);hit=Math.min(54,pitch);
     const py=peg/2+3,top=py+peg/2+8,mid=top+d,bot=Math.min(H-8,mid+30);
-    body=`<rect class="neck" x="-30" y="${mid-h}" width="${nx+30}" height="${2*h}"/>
+    const m=x=>W-x;                          // laid out from the left, then flipped
+    body=`<g transform="translate(${W} 0) scale(-1 1)"><rect class="neck" x="-30" y="${mid-h}" width="${nx+30}" height="${2*h}"/>
       <path class="wood" d="M${nx} ${mid-h}C${nx+8} ${mid-h-1} ${nx+8} ${top} ${nx+20} ${top}L${end-14} ${top-3}Q${end+1} ${top-3} ${end} ${top+14}Q${end-2} ${bot-4} ${end-30} ${bot-2}C${end-pitch*1.5} ${bot+2} ${nx+70} ${mid+h+1} ${nx} ${mid+h}Z"/>
-      <line class="nut" x1="${nx}" y1="${mid-h+2}" x2="${nx}" y2="${mid+h-2}"/>`;
+      <line class="nut" x1="${nx}" y1="${mid-h+2}" x2="${nx}" y2="${mid+h-2}"/></g>`;
     for(let i=0;i<n;i++){
       const x=x0+pitch*(i+.25),ny=mid-h+5+(2*h-10)*i/(n-1),ty=top+14;
-      at.push({x,y:py,post:[x,ty],shaft:[x,top-2],str:`M-30 ${ny}H${nx}L${x} ${ty}`,say:i===0?'closest to the nut':i===n-1?'farthest from the nut':`peg ${i+1} from the nut`});
+      at.push({x:m(x),y:py,post:[m(x),ty],shaft:[m(x),top-2],str:`M${W+30} ${ny}H${m(nx)}L${m(x)} ${ty}`,say:i===0?'closest to the nut':i===n-1?'farthest from the nut':`peg ${i+1} from the nut`});
     }
   }
   $('strings').style.setProperty('--peg',peg.toFixed(1)+'px');$('strings').style.setProperty('--hit',hit.toFixed(1)+'px');
@@ -886,6 +894,47 @@ function spell(root,[letters,semis]){
   let d=(root+semis-N[i])%12;if(d>6)d-=12;if(d<-6)d+=12;
   return L[i]+(d>0?'♯'.repeat(d):'♭'.repeat(-d));
 }
+// Triads: three notes on three neighbouring strings, worked out from the notes rather than listed by hand.
+const TRIADS={
+  major:{tab:'Major',suffix:'',steps:[[0,0],[2,4],[4,7]]},
+  minor:{tab:'Minor',suffix:'m',steps:[[0,0],[2,3],[4,7]]},
+  dim:{tab:'Dim',suffix:'dim',steps:[[0,0],[2,3],[4,6]]},
+  aug:{tab:'Aug',suffix:'aug',steps:[[0,0],[2,4],[4,8]]}
+};
+const SETS=[[3,'G B E'],[2,'D G B'],[1,'A D G'],[0,'E A D']];   // lowest string of each set
+const INVERSIONS=['Root','1st inv','2nd inv'];
+function triadFingers(f){                    // f: three frets, low string first
+  const down=f.filter(x=>x>0),open=down.length<3,low=Math.min(...down),high=Math.max(...down);
+  const out=[0,0,0];
+  if(open){
+    f.forEach((x,i)=>{if(x>0)out[i]=Math.min(x,4)});
+    const [a,b]=out.flatMap((x,i)=>x?[i]:[]);
+    if(b!==undefined&&f[a]===f[b]){
+      if(f[a]===1&&b===a+1)return out;       // two neighbours at fret 1: one finger lies across both
+      if(f[a]>=4)out[a]=3;else out[b]=out[a]+1;
+    }
+    return out;
+  }
+  const above=f.flatMap((x,i)=>x>low?[i]:[]);
+  f.forEach((x,i)=>{out[i]=x===low?1:Math.min(x-low+1,4)});
+  if(above.length===2){
+    const [a,b]=above;
+    if(f[a]===f[b]){if(out[a]===4)out[a]=3;else out[b]=out[a]+1}
+    else if(high-low===4)out[f[a]<f[b]?a:b]=2;
+  }
+  return out;
+}
+function triad(root,kind,set,inv){
+  const steps=TRIADS[kind].steps,order=[0,1,2].map(i=>steps[(i+inv)%3]),s0=SETS[set][0];
+  let m=OPEN_MIDI[s0]+((root+order[0][1]-OPEN_MIDI[s0])%12+12)%12;
+  const notes=[m];
+  for(let i=1;i<3;i++){const pc=(root+order[i][1])%12;do m++;while(m%12!==pc);notes.push(m)}
+  let f=notes.map((n,i)=>n-OPEN_MIDI[s0+i]);
+  while(Math.min(...f)<0)f=f.map(x=>x+12);
+  const g=triadFingers(f),frets=Array(6).fill(null),fingers=Array(6).fill(0);
+  f.forEach((x,i)=>{frets[s0+i]=x;fingers[s0+i]=g[i]});
+  return {frets,fingers,tones:order.map(x=>spell(root,x))};
+}
 // Karplus-Strong plucked string: a burst of noise circulating in a delay line one period long.
 function pluck(rate,hz){
   const len=Math.floor(rate*3),out=new Float32Array(len),period=rate/hz;
@@ -909,22 +958,33 @@ function pluck(rate,hz){
 }
 /*ENDCHORDS*/
 const pretty=n=>n.replace('#','♯').replace('b','♭');
-const chord={root:0,kind:'major',at:0,ctx:null,bus:null,cache:new Map()};
+const chord={root:0,kind:'major',at:0,triads:false,tkind:'major',set:0,inv:0,ctx:null,bus:null,cache:new Map()};
 try{
   const c=JSON.parse(localStorage.getItem('chord'))||{};
   if(Number.isInteger(c.root)&&c.root>=0&&c.root<12)chord.root=c.root;
   if(Object.hasOwn(KINDS,c.kind))chord.kind=c.kind;
+  if(Object.hasOwn(TRIADS,c.tkind))chord.tkind=c.tkind;
+  if([0,1,2,3].includes(c.set))chord.set=c.set;
+  chord.triads=c.triads===true;
 }catch{}
 $('roots').innerHTML=ROOTS.map((n,i)=>`<button data-i="${i}">${pretty(n)}</button>`).join('');
-$('kinds').innerHTML=['major','minor','7','m7','maj7','sus2','sus4'].map(k=>`<button data-k="${k}">${KINDS[k].tab}</button>`).join('');
+$('cset').innerHTML=SETS.map(([,n],i)=>`<option value="${i}">On ${n}</option>`).join('');
+const shapeNow=()=>chord.triads?triad(chord.root,chord.tkind,chord.set,chord.inv):voicings(chord.root,chord.kind)[chord.at];
+function kindTabs(){
+  const list=chord.triads?TRIADS:KINDS,keys=chord.triads?Object.keys(TRIADS):['major','minor','7','m7','maj7','sus2','sus4'];
+  $('kinds').innerHTML=keys.map(k=>`<button data-k="${k}">${list[k].tab}</button>`).join('');
+  $('kinds').style.gridTemplateColumns=`repeat(${keys.length},minmax(0,1fr))`;
+}
+kindTabs();
 
 const spoken=frets=>'Frets from low E to high E: '+frets.map(f=>f===null?'muted':f||'open').join(', ');
 function boxSvg({frets,fingers}){
   const used=frets.filter(f=>f>0),top=Math.max(...used)<=4?1:Math.min(...used);
-  const X=i=>38+i*29,Y=f=>34+(f-top+.5)*45;
+  const rows=Math.max(4,top===1?0:Math.max(...used)-top+1),R=180/rows;
+  const X=i=>38+i*29,Y=f=>34+(f-top+.5)*R;
   let h='';
   for(let i=0;i<6;i++)h+=`<line x1="${X(i)}" y1="34" x2="${X(i)}" y2="214" stroke="currentColor" stroke-width="${3-i*.35}"/>`;
-  for(let f=0;f<=4;f++)h+=`<line x1="${X(0)-1.5}" y1="${34+f*45}" x2="${X(5)+1}" y2="${34+f*45}" stroke="currentColor" stroke-width="${f===0&&top===1?8:2}"/>`;
+  for(let f=0;f<=rows;f++)h+=`<line x1="${X(0)-1.5}" y1="${34+f*R}" x2="${X(5)+1}" y2="${34+f*R}" stroke="currentColor" stroke-width="${f===0&&top===1?8:2}"/>`;
   if(top>1)h+=`<text class="fr" x="${X(0)-18}" y="${Y(top)+5}">${top}fr</text>`;
   for(let n=1;n<5;n++){                      // one finger across several strings is a barre
     const on=fingers.flatMap((g,i)=>g===n&&frets[i]>0?[i]:[]);
@@ -938,18 +998,27 @@ function boxSvg({frets,fingers}){
   return h;
 }
 function chordPaint(){
-  const {root,kind}=chord,k=KINDS[kind],all=voicings(root,kind);
-  chord.at=(chord.at+all.length)%all.length;
-  const v=all[chord.at],low=Math.min(...v.frets.filter(f=>f>0));
+  const c=chord,{root,triads}=c,kind=triads?c.tkind:c.kind,k=(triads?TRIADS:KINDS)[kind];
+  const all=triads?INVERSIONS:voicings(root,kind),key=triads?'inv':'at';
+  c[key]=(c[key]+all.length)%all.length;
+  const v=shapeNow(),name=pretty(ROOTS[root])+k.suffix;
   $('box').innerHTML=boxSvg(v);$('box').setAttribute('aria-label',spoken(v.frets));
-  text('cname',pretty(ROOTS[root])+k.suffix);
-  text('also',ALSO[root]?`Same as ${pretty(ALSO[root])}${k.suffix}`:'');
-  text('tones',k.steps.map(x=>spell(root,x)).join(' '));
-  text('which',all.length>1?`${chord.at+1} of ${all.length}`:'One shape');
+  text('cname',name);
+  text('also',triads&&c.inv?`${name}/${v.tones[0]}`:ALSO[root]?`Same as ${pretty(ALSO[root])}${k.suffix}`:'');
+  text('tones',triads?v.tones.join(' '):k.steps.map(x=>spell(root,x)).join(' '));
+  text('which',triads?INVERSIONS[c.inv]:all.length>1?`${c.at+1} of ${all.length}`:'One shape');
   $('prev').hidden=$('next').hidden=all.length<2;
+  $('cset').hidden=!triads;$('cset').value=c.set;
+  $('full').setAttribute('aria-pressed',!triads);$('triads').setAttribute('aria-pressed',triads);
   for(const b of $('roots').children)b.setAttribute('aria-pressed',+b.dataset.i===root);
   for(const b of $('kinds').children)b.setAttribute('aria-pressed',b.dataset.k===kind);
-  try{localStorage.setItem('chord',JSON.stringify({root,kind}))}catch{}
+  try{localStorage.setItem('chord',JSON.stringify({root,kind:c.kind,triads,tkind:c.tkind,set:c.set}))}catch{}
+}
+function setTriads(on){
+  const c=chord;if(c.triads===on)return;
+  // carry major or minor across, since both lists have them
+  if(on){if(c.kind in TRIADS)c.tkind=c.kind;c.inv=0}else{if(c.tkind in KINDS)c.kind=c.tkind;c.at=0}
+  c.triads=on;kindTabs();chordPaint();
 }
 async function play(notes){                  // notes: [MIDI number, seconds from now]
   audioKind('playback');
@@ -971,15 +1040,17 @@ async function play(notes){                  // notes: [MIDI number, seconds fro
   }
 }
 const strumOf=(v,gap)=>v.frets.flatMap((f,i)=>f===null?[]:[OPEN_MIDI[i]+f]).map((m,i)=>[m,i*gap]);
-const playChord=gap=>play(strumOf(voicings(chord.root,chord.kind)[chord.at],gap));
+const playChord=gap=>play(strumOf(shapeNow(),gap));
 function chordStop(){
   if(!chord.ctx)return;
   chord.ctx.close().catch(()=>{});chord.ctx=chord.bus=null;chord.cache.clear();audioKind('auto');
 }
 $('roots').onclick=e=>{const b=e.target.closest('button');if(b){chord.root=+b.dataset.i;chord.at=0;chordPaint()}};
-$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){chord.kind=b.dataset.k;chord.at=0;chordPaint()}};
-$('prev').onclick=()=>{chord.at--;chordPaint()};
-$('next').onclick=()=>{chord.at++;chordPaint()};
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){if(chord.triads)chord.tkind=b.dataset.k;else{chord.kind=b.dataset.k;chord.at=0}chordPaint()}};
+const turn=by=>{chord[chord.triads?'inv':'at']+=by;chordPaint()};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('cset').onchange=e=>{chord.set=+e.target.value;chordPaint()};
+$('full').onclick=()=>setTriads(false);$('triads').onclick=()=>setTriads(true);
 $('strum').onclick=()=>playChord(.03);
 $('pick1').onclick=()=>playChord(.42);
 chordPaint();
@@ -1114,7 +1185,7 @@ const TABS={tuner:'tabTuner',metro:'tabMetro',chords:'tabChords',games:'tabGames
 function go(v){                              // leaving a tool stops it: the mic would hear the others
   if(v===view)return;
   view=v;if(running)stop();metroStop();chordStop();
-  $('modes').hidden=v!=='tuner';
+  $('modes').hidden=v!=='tuner';$('cmode').hidden=v!=='chords';
   for(const [id,tab] of Object.entries(TABS)){
     $(id).hidden=id!==v;
     id===v?$(tab).setAttribute('aria-current','page'):$(tab).removeAttribute('aria-current');
