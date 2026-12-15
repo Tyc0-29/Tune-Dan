@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ChorDAN</title>
-<meta name="build" content="2026121504">
+<meta name="build" content="2026121506">
 <meta name="description" content="Guitar, bass and ukulele tuner with a metronome, chord library and ear training.">
 <meta property="og:title" content="ChorDAN">
 <meta property="og:description" content="In tune, a-chord-ing to Dan. Tuner, metronome, chords and ear training.">
@@ -450,7 +450,7 @@ function buildStrings(){
   drawHead();
 }
 const headName=(kind,n)=>kind==='inline'?`${n} in line`:`${Math.ceil(n/2)}\u00d7${Math.floor(n/2)}`;
-// split is drawn upright. inline lies on its side as a right-handed player holds it: nut at the right, pegs on top.
+// split is drawn upright. inline is a right-handed headstock seen from the front and turned to point left: nut at the right, pegs underneath.
 function drawHead(){
   const W=$('stock').clientWidth,H=$('stock').clientHeight,n=STRINGS.length,kind=heads[instrumentOf(tuning)];
   const other=kind==='split'?'inline':'split';
@@ -476,13 +476,13 @@ function drawHead(){
     const nx=Math.max(38,W*.13),x0=nx+26,pitch=Math.min(62,(W-x0-1)/(n-.25)),end=Math.min(W-2,x0+pitch*(n-.5)+6),low=H<140,d=low?21:30,h=low?15:19;
     peg=Math.min(44,pitch-5);hit=Math.min(54,pitch);
     const py=peg/2+3,top=py+peg/2+8,mid=top+d,bot=Math.min(H-8,mid+30);
-    const m=x=>W-x;                          // laid out from the left, then flipped
-    body=`<g transform="translate(${W} 0) scale(-1 1)"><rect class="neck" x="-30" y="${mid-h}" width="${nx+30}" height="${2*h}"/>
+    const m=x=>W-x,v=y=>H-y;                 // laid out pointing right with pegs on top, then turned half way round
+    body=`<g transform="translate(${W} ${H}) scale(-1 -1)"><rect class="neck" x="-30" y="${mid-h}" width="${nx+30}" height="${2*h}"/>
       <path class="wood" d="M${nx} ${mid-h}C${nx+8} ${mid-h-1} ${nx+8} ${top} ${nx+20} ${top}L${end-14} ${top-3}Q${end+1} ${top-3} ${end} ${top+14}Q${end-2} ${bot-4} ${end-30} ${bot-2}C${end-pitch*1.5} ${bot+2} ${nx+70} ${mid+h+1} ${nx} ${mid+h}Z"/>
       <line class="nut" x1="${nx}" y1="${mid-h+2}" x2="${nx}" y2="${mid+h-2}"/></g>`;
     for(let i=0;i<n;i++){
       const x=x0+pitch*(i+.25),ny=mid-h+5+(2*h-10)*i/(n-1),ty=top+14;
-      at.push({x:m(x),y:py,post:[m(x),ty],shaft:[m(x),top-2],str:`M${W+30} ${ny}H${m(nx)}L${m(x)} ${ty}`,say:i===0?'closest to the nut':i===n-1?'farthest from the nut':`peg ${i+1} from the nut`});
+      at.push({x:m(x),y:v(py),post:[m(x),v(ty)],shaft:[m(x),v(top-2)],str:`M${W+30} ${v(ny)}H${m(nx)}L${m(x)} ${v(ty)}`,say:i===0?'closest to the nut':i===n-1?'farthest from the nut':`peg ${i+1} from the nut`});
     }
   }
   $('strings').style.setProperty('--peg',peg.toFixed(1)+'px');$('strings').style.setProperty('--hit',hit.toFixed(1)+'px');
@@ -980,12 +980,12 @@ kindTabs();
 const spoken=frets=>'Frets from low E to high E: '+frets.map(f=>f===null?'muted':f||'open').join(', ');
 function boxSvg({frets,fingers}){
   const used=frets.filter(f=>f>0),top=Math.max(...used)<=4?1:Math.min(...used);
-  const rows=Math.max(4,top===1?0:Math.max(...used)-top+1),R=180/rows;
-  const X=i=>38+i*29,Y=f=>34+(f-top+.5)*R;
+  const rows=Math.max(4,Math.max(...used)-top+1),R=180/rows;
+  const X=i=>46+i*28,Y=f=>34+(f-top+.5)*R;
   let h='';
   for(let i=0;i<6;i++)h+=`<line x1="${X(i)}" y1="34" x2="${X(i)}" y2="214" stroke="currentColor" stroke-width="${3-i*.35}"/>`;
   for(let f=0;f<=rows;f++)h+=`<line x1="${X(0)-1.5}" y1="${34+f*R}" x2="${X(5)+1}" y2="${34+f*R}" stroke="currentColor" stroke-width="${f===0&&top===1?8:2}"/>`;
-  if(top>1)h+=`<text class="fr" x="${X(0)-18}" y="${Y(top)+5}">${top}fr</text>`;
+  if(top>1)h+=`<text class="fr" x="${X(0)-14.5}" y="${Y(top)+5}">${top}fr</text>`;
   for(let n=1;n<5;n++){                      // one finger across several strings is a barre
     const on=fingers.flatMap((g,i)=>g===n&&frets[i]>0?[i]:[]);
     if(on.length>1)h+=`<line x1="${X(on[0])}" y1="${Y(frets[on[0]])}" x2="${X(on[on.length-1])}" y2="${Y(frets[on[0]])}" stroke="currentColor" stroke-width="25" stroke-linecap="round"/>`;
