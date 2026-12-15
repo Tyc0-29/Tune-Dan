@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ChorDAN</title>
-<meta name="build" content="2026121501">
+<meta name="build" content="2026121502">
 <meta name="description" content="Guitar, bass and ukulele tuner with a metronome, chord library and ear training.">
 <meta property="og:title" content="ChorDAN">
 <meta property="og:description" content="In tune, a-chord-ing to Dan. Tuner, metronome, chords and ear training.">
@@ -89,20 +89,31 @@ select{width:100%;font:600 16px "RHT",system-ui,sans-serif;color:inherit;min-hei
 #ref label{display:flex;align-items:center;gap:5px;font-size:15px;color:var(--mute)}
 #ref input{width:48px;height:40px;padding:0;border:0;background:none;color:var(--ivory);font:700 16px "RHT",system-ui,sans-serif;text-align:center}
 
-#strings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:108px}
-#strings button{position:relative;display:grid;place-items:center;padding:0}
-#strings i{position:absolute;inset:0 auto;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);background:linear-gradient(90deg,#8fa39a,#f2f5ee,#8fa39a);opacity:.75}
-#strings .w i{background:linear-gradient(90deg,rgba(5,33,26,.6),transparent 35% 60%,rgba(5,33,26,.6)),repeating-linear-gradient(#f3d27a 0 1.5px,#9a7021 1.5px 3px)}
-#strings span{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1.5px var(--line),0 0 0 6px var(--panel);font-size:20px;font-weight:700}
+#stock{position:relative;height:148px}
+#strings{position:absolute;inset:0}
+#strings>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#strings .wood{fill:var(--card);stroke:var(--gold);stroke-opacity:.55;stroke-width:1.5}
+#strings .neck{fill:#0a2c22;stroke:var(--line)}
+#strings .nut{stroke:var(--ivory);stroke-width:5;stroke-linecap:round}
+#strings .shaft{stroke:#8fa39a;stroke-width:5;stroke-linecap:round}
+#strings .post{fill:#dfe6dd;stroke:var(--ink);stroke-width:2}
+#strings .str{fill:none;stroke:#cfd8cf;stroke-linejoin:round;opacity:.8}
+#strings .str.wound{stroke:#c08f35}
+#strings .lit .str{stroke:#ffe08a;opacity:1}
+#strings .lit .shaft,#strings .lit .post{stroke:var(--gold)}#strings .lit .post{fill:var(--gold)}
+#strings .lit.live .str{animation:buzz .09s linear infinite alternate}
+#strings button{position:absolute;display:grid;place-items:center;padding:0;width:var(--hit);height:var(--hit);transform:translate(-50%,-50%)}
+#strings button:active{transform:translate(-50%,-50%) scale(.95)}
+#strings span{position:relative;display:grid;place-items:center;width:var(--peg);height:var(--peg);border-radius:50%;background:#17493a;box-shadow:0 0 0 1.5px #4c8571;font-size:19px;font-weight:700}
 #strings em{font-style:normal}
-#strings .done span{box-shadow:0 0 0 2px var(--gold),0 0 0 6px var(--panel)}
+#strings .done span{box-shadow:0 0 0 2px var(--gold)}
 #strings .on span{background:var(--gold);color:var(--ink)}
-#strings .on i{opacity:1}
-#strings .live i{animation:buzz .09s linear infinite alternate}
-#strings svg{position:absolute;right:-8px;top:-8px;width:23px;height:23px;display:none}
-#strings .done svg{display:block}
+#strings span svg{position:absolute;right:-7px;top:-6px;width:21px;height:21px;display:none}
+#strings .done span svg{display:block}
 #strings button:focus-visible{outline:none}
-#strings button:focus-visible span{outline:3px solid var(--ivory);outline-offset:4px}
+#strings button:focus-visible span{outline:3px solid var(--ivory);outline-offset:3px}
+#layout{position:absolute;left:0;bottom:0;width:56px;min-height:44px;padding:0 2px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.1;font-weight:700;color:var(--gold)}
+#layout span{display:block}#layout svg{width:20px;height:12px;margin-top:3px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes buzz{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
 #notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;height:108px;padding-bottom:12px}
 #notes span{display:grid;place-items:center;border-radius:14px;background:var(--card);font-size:18px;font-weight:700}
@@ -204,9 +215,9 @@ nav [aria-current=page] svg{background:rgba(236,194,87,.17)}
 #endTop strong{font-size:clamp(80px,26vw,128px);font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--gold)}
 #work{margin:0;padding:20px 0 16px}
 
-@media(max-width:385px){h1{font-size:17px;gap:5px}h1 svg{width:19px;height:23px}header{gap:6px}#strings span{width:44px;height:44px;box-shadow:0 0 0 1.5px var(--line),0 0 0 4px var(--panel)}#strings .done span{box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--panel)}.mode button{padding:0 8px;font-size:15px}#opts button{font-size:16px}#opts .right::after,#opts .wrong::after{top:4px;right:7px;font-size:15px}}
-@media(max-width:340px){h1:has(+#modes:not([hidden])) svg{display:none}#strings span{width:40px;height:40px}#ref button{width:34px}#ref input{width:42px}select{padding:0 28px 0 12px;background-position:right 11px center}#shape{gap:0}#shape span{font-size:13px}#say{font-size:28px}#list button{grid-template-columns:minmax(0,1fr) auto}#list svg{display:none}#list span{grid-column:1}#list em{grid-area:1/2/3/3}nav button{font-size:13px}}
-@media(max-height:620px){header{min-height:56px;padding-top:6px}#strings,#notes{height:80px}#say{font-size:26px;min-height:30px}#bpm{height:76px;font-size:78px}#go,#mgo,#tap,#strum,#pick1,#nextq,#again,#menu,#reset{min-height:52px}
+@media(max-width:385px){h1{font-size:17px;gap:5px}h1 svg{width:19px;height:23px}header{gap:6px}.mode button{padding:0 8px;font-size:15px}#opts button{font-size:16px}#opts .right::after,#opts .wrong::after{top:4px;right:7px;font-size:15px}}
+@media(max-width:340px){h1:has(+#modes:not([hidden])) svg{display:none}#layout{width:46px;font-size:13px}#ref button{width:34px}#ref input{width:42px}select{padding:0 28px 0 12px;background-position:right 11px center}#shape{gap:0}#shape span{font-size:13px}#say{font-size:28px}#list button{grid-template-columns:minmax(0,1fr) auto}#list svg{display:none}#list span{grid-column:1}#list em{grid-area:1/2/3/3}nav button{font-size:13px}}
+@media(max-height:620px){header{min-height:56px;padding-top:6px}#stock{height:126px}#notes{height:80px}svg.dial{min-height:80px}#say{font-size:26px;min-height:30px}#bpm{height:76px;font-size:78px}#go,#mgo,#tap,#strum,#pick1,#nextq,#again,#menu,#reset{min-height:52px}
  #games{--gap:8px}#games h2{font-size:28px}#games #ask{font-size:21px}#menuTop p{margin:4px 0 10px}#list{gap:6px;padding-top:12px}#list button{min-height:56px;padding-block:4px}#list svg{width:40px;height:40px;padding:9px}#opts button{min-height:48px}#hear{width:84px;height:84px;box-shadow:0 0 0 8px rgba(236,194,87,.16)}#roots{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -248,7 +259,7 @@ nav [aria-current=page] svg{background:rgba(236,194,87,.17)}
       <button id="up" aria-label="Raise A4 by 1 hertz">+</button>
     </div>
   </div>
-  <div id="strings" role="group" aria-label="Strings"></div>
+  <div id="stock"><div id="strings" role="group" aria-label="Headstock, tap a peg to lock onto its string"></div><button id="layout"><span></span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 4h17l-3-3M21 10H4l3 3"/></svg></button></div>
   <div id="notes" aria-hidden="true" hidden></div>
   <div id="level" aria-hidden="true"><b></b></div>
   <div class="act">
@@ -364,7 +375,14 @@ const INSTRUMENTS={
     'Baritone uke':'D3 G3 B3 E4'}}
 };
 const TUNINGS=Object.assign({},...Object.values(INSTRUMENTS).map(x=>x.tunings));
-const rangeFor=t=>Object.values(INSTRUMENTS).find(x=>t in x.tunings).range;
+const instrumentOf=t=>Object.keys(INSTRUMENTS).find(k=>t in INSTRUMENTS[k].tunings);
+const rangeFor=t=>INSTRUMENTS[instrumentOf(t)].range;
+// Headstock picture only; it has no effect on pitch detection. split: pegs on both sides. inline: all on one side.
+const heads={Guitar:'split',Bass:'inline',Ukulele:'split'};
+try{
+  const h=JSON.parse(localStorage.getItem('heads'))||{};
+  for(const k in heads)if(h[k]==='split'||h[k]==='inline')heads[k]=h[k];
+}catch{}
 const COUNT={4:'four',5:'five',6:'six'};
 const A4_MIN=400, A4_MAX=480;
 let a4=440;
@@ -420,9 +438,49 @@ const target=()=>mode==='chromatic'?noteAt(cur):STRINGS[sel];
 
 /* ---------- Drawing ---------- */
 function buildStrings(){
-  $('strings').innerHTML=STRINGS.map((t,i)=>`<button id="s${i}" data-w="${t.hz<200?'w ':''}" style="--w:${Math.min(9,Math.max(1.8,6-2*Math.log2(t.hz/82.41))).toFixed(1)}px"><i></i><span><em>${t.n}</em><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f6f1df" stroke="#05211a" stroke-width="2"/><path d="M6.5 11.500l3.100 3.100L15.500 8" fill="none" stroke="#05211a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`).join('');
-  $('strings').style.gridTemplateColumns=`repeat(${STRINGS.length},minmax(0,1fr))`;
+  $('strings').innerHTML='<svg aria-hidden="true"></svg>'+STRINGS.map((t,i)=>`<button id="s${i}"><span><em>${t.n}</em><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f6f1df" stroke="#05211a" stroke-width="2"/><path d="M6.5 11.500l3.100 3.100L15.500 8" fill="none" stroke="#05211a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`).join('');
   STRINGS.forEach((t,i)=>$('s'+i).onclick=()=>setMode('manual',i));
+  drawHead();
+}
+const headName=(kind,n)=>kind==='inline'?`${n} in line`:`${Math.ceil(n/2)}\u00d7${Math.floor(n/2)}`;
+// split is drawn upright and inline lies on its side, nut at the left: the way each one's logo reads.
+function drawHead(){
+  const W=$('stock').clientWidth,H=$('stock').clientHeight,n=STRINGS.length,kind=heads[instrumentOf(tuning)];
+  const other=kind==='split'?'inline':'split';
+  $('layout').firstElementChild.textContent=kind==='inline'?'Inline':headName(kind,n);
+  $('layout').setAttribute('aria-label',`Headstock: ${headName(kind,n)}. Switch to ${headName(other,n)}`);
+  if(!W)return;                              // hidden: drawn when it shows again
+  const thick=t=>Math.min(6,Math.max(1.6,4.6-1.5*Math.log2(t.hz/82.41))).toFixed(1);
+  const at=[];let body,peg,hit;
+  if(kind==='split'){
+    const L=Math.ceil(n/2),R=n-L,cx=W/2,half=Math.min(56,Math.max(42,W*.15)),nut=H-12;
+    const pitch=Math.min(56,(H-4)/L);
+    peg=Math.min(44,pitch-6);hit=Math.min(W<300?44:54,pitch);
+    const px=half+10+peg/2,low=H-2-pitch/2,step=(x)=>low-x*pitch;
+    body=`<rect class="neck" x="${cx-25}" y="${nut}" width="50" height="${H-nut+12}"/>
+      <path class="wood" d="M${cx-25} ${nut}C${cx-27} ${nut-16} ${cx-half+2} ${nut-16} ${cx-half+3} ${nut-34}L${cx-half-3} 12Q${cx-half-3} 2 ${cx-half+9} 3Q${cx-16} 4 ${cx} 10Q${cx+16} 4 ${cx+half-9} 3Q${cx+half+3} 2 ${cx+half+3} 12L${cx+half-3} ${nut-34}C${cx+half-2} ${nut-16} ${cx+27} ${nut-16} ${cx+25} ${nut}Z"/>
+      <line class="nut" x1="${cx-23}" y1="${nut}" x2="${cx+23}" y2="${nut}"/>`;
+    for(let i=0;i<n;i++){
+      const left=i<L,row=left?i:n-1-i,side=left?-1:1,y=left||R===L?step(row):step(row+.5);
+      const nx=cx-19+38*i/(n-1),tx=cx+side*half*.62,ty=Math.min(y,nut-14);
+      at.push({x:cx+side*px,y,post:[tx,ty],shaft:[cx+side*(half+10),y],str:`M${nx} ${H+10}V${nut}L${tx} ${ty}`,say:`${left?'left':'right'} side, ${row===0?'closest to the nut':row===(left?L:R)-1?'farthest from the nut':'middle'}`});
+    }
+  }else{
+    const nx=Math.max(38,W*.13),x0=nx+26,pitch=Math.min(62,(W-x0-1)/(n-.25)),end=Math.min(W-2,x0+pitch*(n-.5)+6),low=H<140,d=low?21:30,h=low?15:19;
+    peg=Math.min(44,pitch-5);hit=Math.min(54,pitch);
+    const py=peg/2+3,top=py+peg/2+8,mid=top+d,bot=Math.min(H-8,mid+30);
+    body=`<rect class="neck" x="-30" y="${mid-h}" width="${nx+30}" height="${2*h}"/>
+      <path class="wood" d="M${nx} ${mid-h}C${nx+8} ${mid-h-1} ${nx+8} ${top} ${nx+20} ${top}L${end-14} ${top-3}Q${end+1} ${top-3} ${end} ${top+14}Q${end-2} ${bot-4} ${end-30} ${bot-2}C${end-pitch*1.5} ${bot+2} ${nx+70} ${mid+h+1} ${nx} ${mid+h}Z"/>
+      <line class="nut" x1="${nx}" y1="${mid-h+2}" x2="${nx}" y2="${mid+h-2}"/>`;
+    for(let i=0;i<n;i++){
+      const x=x0+pitch*(i+.25),ny=mid-h+5+(2*h-10)*i/(n-1),ty=top+14;
+      at.push({x,y:py,post:[x,ty],shaft:[x,top-2],str:`M-30 ${ny}H${nx}L${x} ${ty}`,say:i===0?'closest to the nut':i===n-1?'farthest from the nut':`peg ${i+1} from the nut`});
+    }
+  }
+  $('strings').style.setProperty('--peg',peg.toFixed(1)+'px');$('strings').style.setProperty('--hit',hit.toFixed(1)+'px');
+  $('strings').firstElementChild.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('strings').firstElementChild.innerHTML=`<defs><clipPath id="stockclip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#stockclip)">${body}${at.map((p,i)=>`<g id="g${i}"><line class="shaft" x1="${p.post[0]}" y1="${p.post[1]}" x2="${p.x}" y2="${p.y}"/><path class="str${STRINGS[i].hz<200?' wound':''}" stroke-width="${thick(STRINGS[i])}" d="${p.str}"/><circle class="post" cx="${p.post[0]}" cy="${p.post[1]}" r="5.5"/></g>`).join('')}</g>`;
+  at.forEach((p,i)=>{const b=$('s'+i);b.style.left=p.x+'px';b.style.top=p.y+'px';b.dataset.pos=p.say});
 }
 buildStrings();
 const polar=(c,r)=>{const a=c*1.2*Math.PI/180;return [180+r*Math.sin(a),190-r*Math.cos(a)].map(v=>+v.toFixed(2))};
@@ -450,15 +508,16 @@ function paint(live=false){
   text('letter',t.l);text('acc',t.acc);text('oct',String(t.o));
   $('oct').setAttribute('x',186+$('note').getComputedTextLength()/2);
   for(const m of ['auto','manual','chromatic'])$(m).setAttribute('aria-pressed',m===mode);
-  $('strings').hidden=$('tuning').hidden=chrom;$('notes').hidden=$('any').hidden=!chrom;
+  $('stock').hidden=$('tuning').hidden=chrom;$('notes').hidden=$('any').hidden=!chrom;
   if(chrom)[...$('notes').children].forEach((n,i)=>n.className=live&&i===cur%12?'on':'');
   $('a4reset').className=a4===440?'':'show';text2($('a4reset').firstElementChild,String(a4));
   STRINGS.forEach((s,i)=>{
     const b=$('s'+i),on=i===sel&&(manual||live);
-    b.className=b.dataset.w+(on?'on ':'')+(live&&i===sel?'live ':'')+(done.has(i)?'done':'');
+    b.className=(on?'on ':'')+(done.has(i)?'done':'');
+    $('g'+i)?.setAttribute('class',(on?'lit ':'')+(live&&i===sel?'live':''));
     b.setAttribute('aria-pressed',manual&&i===sel);
     const em=b.querySelector('em');if(em.textContent!==s.n)em.textContent=s.n;
-    b.setAttribute('aria-label',`${s.say} ${s.o} string${done.has(i)?', in tune':''}`);
+    b.setAttribute('aria-label',`${s.say} ${s.o} string, ${b.dataset.pos||''}${done.has(i)?', in tune':''}`);
   });
   $('reset').hidden=chrom||!done.size;
 }
@@ -634,6 +693,13 @@ function stepper(id,step){                  // tap for one step, hold to keep go
 }
 stepper('down',()=>setA4(a4-1));stepper('up',()=>setA4(a4+1));
 document.fonts?.ready.then(()=>paint());
+$('layout').onclick=()=>{
+  const k=instrumentOf(tuning);heads[k]=heads[k]==='split'?'inline':'split';
+  try{localStorage.setItem('heads',JSON.stringify(heads))}catch{}
+  drawHead();paint(document.body.className!=='idle');
+};
+const stockSize=new ResizeObserver(()=>{drawHead();paint(document.body.className!=='idle')});
+stockSize.observe($('stock'));
 $('reset').onclick=()=>{done.clear();clearReading();prompt()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(running)ctx.resume();if(metro.on)metro.ctx.resume();if(running||metro.on)keepAwake()});
 prompt();
